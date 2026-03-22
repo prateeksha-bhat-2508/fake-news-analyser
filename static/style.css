@@ -1,0 +1,81 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0a0a0a;
+    color: white;
+}
+
+/* Center layout */
+.wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Main card */
+.card {
+    background: #111;
+    padding: 30px;
+    border-radius: 15px;
+    width: 500px;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+/* Title */
+.title {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ff1a1a;
+}
+
+/* Inputs */
+input, textarea {
+    width: 95%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    background: #222;
+    color: white;
+}
+
+/* Button */
+button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    background: #ff1a1a;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #b30000;
+}
+
+/* Section boxes */
+.box {
+    background: #1a1a1a;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #ff1a1a;
+}
+
+/* Section headings */
+.box h3 {
+    margin: 0;
+    margin-bottom: 10px;
+    color: #ff4d4d;
+    border-bottom: 2px solid #ff1a1a;
+    padding-bottom: 5px;
+}
+
+/* Small chart */
+.small-chart {
+    width: 120px;
+    margin: auto;
+}
