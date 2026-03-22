@@ -20,6 +20,7 @@ history = db["history"]
 # Load ML model
 model = pickle.load(open('model/model.pkl', 'rb'))
 vectorizer = pickle.load(open('model/vectorizer.pkl', 'rb'))
+metrics = pickle.load(open('model/metrics.pkl', 'rb'))
 
 # Fake explanations
 def generate_fake_explanation():
@@ -200,7 +201,8 @@ def dashboard():
         bad=bad,
         top_words=top_words,
         summary=summary,
-        sentiment=sentiment
+        sentiment=sentiment,
+        metrics=metrics
     )
 
 @app.route('/logout')

@@ -27,6 +27,31 @@
     </div>
 
     <div class="box">
+      <h3>Model Performance Metrics</h3>
+      <p>Accuracy: {{ metrics.accuracy }}</p>
+      <p>Precision: {{ metrics.precision }}</p>
+      <p>Recall: {{ metrics.recall }}</p>
+      <p>F1 Score: {{ metrics.f1 }}</p>
+      <p>ROC AUC: {{ metrics.auc }}</p>
+    </div>
+
+    <!-- 🔥 ADD THIS (YOU WERE MISSING THIS) -->
+    <div class="box">
+      <h3>Confusion Matrix</h3>
+      <img src="{{ url_for('static', filename='confusion_matrix.png') }}" width="300">
+    </div>
+
+    <div class="box">
+      <h3>ROC Curve</h3>
+      <img src="{{ url_for('static', filename='roc_curve.png') }}" width="300">
+    </div>
+
+    <div class="box">
+      <h3>Metrics Graph</h3>
+      <img src="{{ url_for('static', filename='metrics_bar.png') }}" width="300">
+    </div>
+
+    <div class="box">
       <h3>News Summary</h3>
       <p>{{ summary }}</p>
     </div>
@@ -38,15 +63,11 @@
 
     <div class="box">
       <h3>Trust Analysis</h3>
-
-      <p><b>Trustworthy Indicators:</b></p>
       <ul>
         {% for t in good %}
         <li>{{ t }}</li>
         {% endfor %}
       </ul>
-
-      <p><b>Untrustworthy Indicators:</b></p>
       <ul>
         {% for u in bad %}
         <li>{{ u }}</li>
@@ -55,7 +76,7 @@
     </div>
 
     <div class="box">
-      <h3>Model Explanation (Key Words)</h3>
+      <h3>Model Explanation</h3>
       <ul>
         {% for w in top_words %}
         <li>{{ w }}</li>
@@ -64,18 +85,8 @@
     </div>
 
     <div class="box">
-      <h3>Source Credibility & References</h3>
-      <ul>
-        {% for name, link in sources %}
-        <li><a href="{{ link }}" target="_blank" style="color:#ff4d4d">{{ name }}</a></li>
-        {% endfor %}
-      </ul>
-    </div>
-
-    <div class="box">
       <h3>Visualization</h3>
 
-      <!-- Pass data safely -->
       <div id="data"
            data-confidence="{{ confidence }}"
            data-pos="{{ sentiment['pos'] }}"
@@ -83,9 +94,9 @@
            data-neg="{{ sentiment['neg'] }}">
       </div>
 
-      <canvas id="chart" width="150" height="150"></canvas>
-      <canvas id="barChart" width="250" height="150"></canvas>
-      <canvas id="sentimentChart" width="250" height="150"></canvas>
+      <canvas id="chart"></canvas>
+      <canvas id="barChart"></canvas>
+      <canvas id="sentimentChart"></canvas>
 
     </div>
 
@@ -99,7 +110,6 @@
     var neu = parseFloat(dataDiv.getAttribute('data-neu')) || 0;
     var neg = parseFloat(dataDiv.getAttribute('data-neg')) || 0;
 
-    // Doughnut Chart
     new Chart(document.getElementById('chart'), {
         type: 'doughnut',
         data: {
@@ -111,28 +121,17 @@
         }
     });
 
-    // Bar Chart
     new Chart(document.getElementById('barChart'), {
         type: 'bar',
         data: {
             labels: ['Trust', 'Risk'],
             datasets: [{
-                label: 'Score',
                 data: [trust, risk],
                 backgroundColor: ['#ff1a1a', '#800000']
             }]
-        },
-        options: {
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    max: 100
-                }
-            }
         }
     });
 
-    // Sentiment Chart
     new Chart(document.getElementById('sentimentChart'), {
         type: 'pie',
         data: {
