@@ -187,7 +187,8 @@ def dashboard():
             "text": text,
             "result": result,
             "confidence": confidence,
-            "category": category
+            "category": category,
+           
         })
 
     return render_template(
@@ -206,6 +207,27 @@ def dashboard():
     )
 
 @app.route('/logout')
+
+@app.route('/api/analyze', methods=['POST'])
+def api_analyze():
+    data = request.get_json(silent=True) or {}
+    text = data.get("news", "")
+
+    if not text.strip():
+        return {"error": "No text provided"}, 400
+
+    # ML prediction
+    vec = vectorizer.transform([text])
+    pred = model.predict(vec)[0]
+    prob = model.predict_proba(vec)[0]
+
+    confidence = round(max(prob) * 100, 2)
+    result = "Real News" if pred == 1 else "Fake News"
+
+    return {
+        "result": result,
+        "confidence": confidence
+    }
 def logout():
     session.pop('user', None)
     return redirect('/login')
