@@ -57,31 +57,33 @@ A full-stack web application that detects whether a news article is **Real or Fa
 
 ---
 
-## 📂 Project Structure
+## 📁 Project Structure
+
+```text
 fake-news-app/
-│
-├── static/
-│ ├── style.css
-│ ├── confusion_matrix.png
-│ ├── roc_curve.png
-│ └── metrics_bar.png
-│
-├── templates/
-│ ├── login.html
-│ ├── register.html
-│ └── dashboard.html
-│
-├── model/
-│ ├── model.pkl
-│ ├── vectorizer.pkl
-│ └── metrics.pkl
-│
 ├── app.py
 ├── train_model.py
-├── Fake.csv
-├── True.csv
-└── README.md
-
+├── requirements.txt
+├── README.md
+├── model/
+│   ├── model.pkl
+│   ├── vectorizer.pkl
+│   └── metrics.pkl
+├── data/
+│   ├── Fake.csv
+│   └── True.csv
+├── templates/
+│   ├── login.html
+│   ├── register.html
+│   └── dashboard.html
+├── static/
+│   ├── style.css
+│   └── screenshots/
+├── results/
+│   ├── confusion_matrix.png
+│   ├── roc_curve.png
+│   └── metrics_bar.png
+```
 ## ⚙️ How to Run
 
 ### 1. Install dependencies
