@@ -1,26 +1,26 @@
-# 📰 Fake News Analyzer
+# Fake News Analyzer
 
 A full-stack web application that detects whether a news article is **Real or Fake** using Machine Learning and Natural Language Processing (NLP).
 
 ---
 
-## 🚀 Features
+## Features
 
-- 🔐 User Authentication (Login/Register)
-- 🧠 Fake vs Real News Detection (ML Model)
-- 📊 Confidence Score & Visualization
-- 🧾 News Summary
-- 🧠 Sentiment Analysis (NLP)
-- 🏷️ Category Classification (Politics, Sports, Movies, etc.)
-- 📉 Confusion Matrix & ROC Curve
-- 📊 Performance Metrics (Accuracy, Precision, Recall, F1 Score)
-- 📈 Graphs using Chart.js + Matplotlib
-- 🗄️ MongoDB Database (stores users & history)
-- 🔗 Trusted source links
+- User Authentication (Login/Register)
+- Fake vs Real News Detection (ML Model)
+- Confidence Score & Visualization
+- News Summary
+- Sentiment Analysis (NLP)
+- Category Classification (Politics, Sports, Movies, etc.)
+- Confusion Matrix & ROC Curve
+- Performance Metrics (Accuracy, Precision, Recall, F1 Score)
+- Graphs using Chart.js + Matplotlib
+- MongoDB Database (stores users & history)
+- Trusted source links
 
 ---
 
-## 🧠 Machine Learning
+##  Machine Learning
 
 - Model: **Multinomial Naive Bayes**
 - Feature Extraction: **TF-IDF Vectorization**
@@ -34,7 +34,7 @@ A full-stack web application that detects whether a news article is **Real or Fa
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 - HTML
@@ -57,7 +57,7 @@ A full-stack web application that detects whether a news article is **Real or Fa
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 fake-news-app/
@@ -84,7 +84,7 @@ fake-news-app/
 │   ├── roc_curve.png
 │   └── metrics_bar.png
 ```
-## ⚙️ How to Run
+## How to Run
 
 ### 1. Install dependencies
 
@@ -114,7 +114,7 @@ python app.py
 ### Results Page 2
 ![News Page 2](SS/newsSS2.png)
 
-## 📊 Model Evaluation
+## Model Evaluation
 
 The model performance is evaluated using:
 - Confusion Matrix
@@ -123,7 +123,7 @@ The model performance is evaluated using:
 
 ---
 
-## 🎯 Future Improvements
+## Future Improvements
 
 - Use Deep Learning models (LSTM/BERT)
 - Add live news API integration
@@ -131,6 +131,6 @@ The model performance is evaluated using:
 
 ---
 
-## 👩‍💻 Author
+## Author
 
 Developed as a Full Stack + Machine Learning project.
